@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f3d3e" />
+  <title>Family Trip · Doha · Bangkok · Hanoi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              teal: '#0F3D3E',
+              tealLight: '#1A5658',
+              sand: '#F7F5F0',
+              gold: '#D99B26',
+              terracotta: '#C85A32',
+              ink: '#1E293B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Hide scrollbars while preserving horizontal scroll on filter pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    body {
+      background-color: #E8E4DC;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 12px);
+    }
+  </style>
+</head>
+<body class="font-sans text-brand-ink antialiased flex justify-center min-h-screen">
+
+  <!-- Mobile App Shell (Centered phone container on desktop, full width on mobile) -->
+  <div class="w-full max-w-[480px] bg-brand-sand min-h-screen flex flex-col shadow-2xl relative overflow-x-hidden">
+
+    <!-- Top App Bar -->
+    <header class="bg-brand-teal text-white px-5 pt-6 pb-5 rounded-b-3xl shadow-md sticky top-0 z-20">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest text-amber-300 font-semibold">DEC 26, 2026 – JAN 7, 2027</p>
+          <h1 class="text-xl font-extrabold tracking-tight mt-0.5">Doha · Bangkok · Hanoi</h1>
+        </div>
+        <span class="bg-white/15 backdrop-blur-sm text-xs font-semibold px-3 py-1.5 rounded-full border border-white/20">
+          13 Days
+        </span>
+      </div>
+
+      <!-- Travelers Pill Bar -->
+      <div class="flex items-center gap-1.5 mt-3 flex-wrap">
+        <span class="text-[11px] text-teal-200 mr-1">成員:</span>
+        <span class="text-xs bg-white/15 px-2.5 py-0.5 rounded-full font-medium">Avian</span>
+        <span class="text-xs bg-white/15 px-2.5 py-0.5 rounded-full font-medium">Miranda</span>
+        <span class="text-xs bg-white/15 px-2.5 py-0.5 rounded-full font-medium">Charlotte</span>
+        <span class="text-xs bg-amber-400/25 text-amber-200 border border-amber-300/30 px-2.5 py-0.5 rounded-full font-medium">Tao</span>
+      </div>
+    </header>
+
+    <!-- Main Content Viewport -->
+    <main id="app-content" class="flex-1 px-4 pt-4 pb-28 space-y-4">
+      <!-- Dynamic views injected via JS -->
+    </main>
+
+    <!-- Copy Toast Notification -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-200 z-50">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span id="toast-text">已複製訂位代號</span>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 w-full max-w-[480px] bg-white/95 backdrop-blur-md border-t border-stone-200 px-2 pt-2 safe-bottom z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+      <div class="grid grid-cols-4 gap-1">
+        <button onclick="switchTab('overview')" data-tab="overview" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors text-brand-teal font-bold">
+          <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span class="text-[11px]">總覽</span>
+        </button>
+
+        <button onclick="switchTab('flights')" data-tab="flights" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors text-slate-400 hover:text-slate-600">
+          <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+          </svg>
+          <span class="text-[11px]">航班 (7)</span>
+        </button>
+
+        <button onclick="switchTab('hotels')" data-tab="hotels" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors text-slate-400 hover:text-slate-600">
+          <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+          </svg>
+          <span class="text-[11px]">住宿 (7)</span>
+        </button>
+
+        <button onclick="switchTab('schedule')" data-tab="schedule" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors text-slate-400 hover:text-slate-600">
+          <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+          <span class="text-[11px]">每日行程</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. COMPLETE TRIP DATA (FROM PDF)
+    // ==========================================
+    const TRIP_DATA = {
+      glance: [
+        {
+          dates: "Dec 26–27",
+          city: "Doha",
+          country: "Qatar",
+          flag: "🇶🇦",
+          color: "bg-rose-50 border-rose-200 text-rose-900",
+          highlights: "Long-haul flight, overnight stopover"
+        },
+        {
+          dates: "Dec 28–31",
+          city: "Bangkok",
+          country: "Thailand",
+          flag: "🇹🇭",
+          color: "bg-amber-50 border-amber-200 text-amber-900",
+          highlights: "Cooking class, spa, ICONSIAM, river dinner cruise, New Year's Eve"
+        },
+        {
+          dates: "Jan 1–4",
+          city: "Hanoi",
+          country: "Vietnam",
+          flag: "🇻🇳",
+          color: "bg-emerald-50 border-emerald-200 text-emerald-900",
+          highlights: "Photoshoot, cooking class, Incense & Hat village tour, Ha Long Bay cruise"
+        },
+        {
+          dates: "Jan 5–6",
+          city: "Doha",
+          country: "Qatar",
+          flag: "🇶🇦",
+          color: "bg-rose-50 border-rose-200 text-rose-900",
+          highlights: "Desert safari at sunset"
+        },
+        {
+          dates: "Jan 7",
+          city: "Home",
+          country: "USA",
+          flag: "🇺🇸",
+          color: "bg-sky-50 border-sky-200 text-sky-900",
+          highlights: "Fly Doha to San Francisco"
+        }
+      ],
+      flights: [
+        {
+          id: 1,
+          date: "Sat, Dec 26",
+          from: "SFO",
+          fromCity: "San Francisco",
+          to: "DOH",
+          toCity: "Doha",
+          flight: "QR738",
+          departs: "3:50 PM",
+          arrives: "7:00 PM (+1)",
+          who: "Whole family",
+          group: "all",
+          refs: ["9KMDY0"]
+        },
+        {
+          id: 2,
+          date: "Mon, Dec 28",
+          from: "DOH",
+          fromCity: "Doha",
+          to: "BKK",
+          toCity: "Bangkok",
+          flight: "QR832",
+          departs: "8:20 AM",
+          arrives: "6:50 PM",
+          who: "Avian, Miranda, Charlotte",
+          group: "trio",
+          refs: ["9A7YWQ"],
+          splitAlert: true
+        },
+        {
+          id: 3,
+          date: "Mon, Dec 28",
+          from: "DOH",
+          fromCity: "Doha",
+          to: "BKK",
+          toCity: "Bangkok",
+          flight: "QR826",
+          departs: "9:10 AM",
+          arrives: "7:25 PM",
+          who: "Tao",
+          group: "tao",
+          refs: ["9AGFY9"],
+          splitAlert: true
+        },
+        {
+          id: 4,
+          date: "Fri, Jan 1",
+          from: "BKK",
+          fromCity: "Bangkok",
+          to: "HAN",
+          toCity: "Hanoi",
+          flight: "VN610",
+          departs: "12:20 PM",
+          arrives: "2:20 PM",
+          who: "Family of 4",
+          group: "all",
+          refs: ["ESEIBJ", "FN3IKI"]
+        },
+        {
+          id: 5,
+          date: "Tue, Jan 5",
+          from: "HAN",
+          fromCity: "Hanoi",
+          to: "DOH",
+          toCity: "Doha",
+          flight: "QR983",
+          departs: "8:10 AM",
+          arrives: "12:30 PM",
+          who: "Tao",
+          group: "tao",
+          refs: ["9AK55P"],
+          splitAlert: true
+        },
+        {
+          id: 6,
+          date: "Tue, Jan 5",
+          from: "HAN",
+          fromCity: "Hanoi",
+          to: "DOH",
+          toCity: "Doha",
+          flight: "QR977",
+          departs: "5:10 PM",
+          arrives: "11:30 PM",
+          who: "Avian, Miranda, Charlotte",
+          group: "trio",
+          refs: ["9APA56"],
+          splitAlert: true
+        },
+        {
+          id: 7,
+          date: "Thu, Jan 7",
+          from: "DOH",
+          fromCity: "Doha",
+          to: "SFO",
+          toCity: "San Francisco",
+          flight: "QR737",
+          departs: "7:05 AM",
+          arrives: "12:40 PM",
+          who: "Whole family",
+          group: "all",
+          refs: ["7IGRC4"]
+        }
+      ],
+      hotels: [
+        {
+          checkIn: "Sun, Dec 27",
+          nights: 1,
+          hotel: "Hyatt Regency",
+          city: "Doha",
+          notes: "Arrive about 7 PM",
+          confirmCode: null,
+          mapQuery: "Hyatt Regency Oryx Doha"
+        },
+        {
+          checkIn: "Mon, Dec 28",
+          nights: 2,
+          hotel: "Waldorf Astoria Bangkok",
+          city: "Bangkok",
+          notes: "Confirmation ZO-AX1091-87355",
+          confirmCode: "ZO-AX1091-87355",
+          mapQuery: "Waldorf Astoria Bangkok"
+        },
+        {
+          checkIn: "Wed, Dec 30",
+          nights: 2,
+          hotel: "Grand Hyatt Erawan Bangkok",
+          city: "Bangkok",
+          notes: "New Year's Eve here",
+          confirmCode: null,
+          mapQuery: "Grand Hyatt Erawan Bangkok"
+        },
+        {
+          checkIn: "Fri, Jan 1",
+          nights: 2,
+          hotel: "Meliá Hanoi",
+          city: "Hanoi",
+          notes: "",
+          confirmCode: null,
+          mapQuery: "Melia Hanoi"
+        },
+        {
+          checkIn: "Sun, Jan 3",
+          nights: 2,
+          hotel: "Pan Pacific Hanoi",
+          city: "Hanoi",
+          notes: "",
+          confirmCode: null,
+          mapQuery: "Pan Pacific Hanoi"
+        },
+        {
+          checkIn: "Tue, Jan 5",
+          nights: 1,
+          hotel: "Rosewood Doha",
+          city: "Doha",
+          notes: "Tao arrives 12:30 PM, the others 11:30 PM",
+          confirmCode: null,
+          mapQuery: "Rosewood Doha"
+        },
+        {
+          checkIn: "Wed, Jan 6",
+          nights: 1,
+          hotel: "InterContinental Doha The City",
+          city: "Doha",
+          notes: "Check out before dawn on Jan 7 for the 7:05 AM flight",
+          confirmCode: null,
+          mapQuery: "InterContinental Doha The City"
+        }
+      ],
+      days: [
+        {
+          day: 1,
+          date: "Dec 26",
+          weekday: "Sat",
+          city: "San Francisco → Doha",
+          stay: "On the plane",
+          events: [
+            { time: "3:50 PM", title: "Fly SFO to Doha (QR738)" }
+          ]
+        },
+        {
+          day: 2,
+          date: "Dec 27",
+          weekday: "Sun",
+          city: "Doha",
+          stay: "Hyatt Regency",
+          events: [
+            { time: "7:00 PM", title: "Land in Doha" },
+            { time: "Evening", title: "Dinner at the lounge" }
+          ]
+        },
+        {
+          day: 3,
+          date: "Dec 28",
+          weekday: "Mon",
+          city: "Doha → Bangkok",
+          stay: "Waldorf Astoria Bangkok",
+          events: [
+            { time: "Morning", title: "Breakfast at the lounge; fly to Bangkok (QR832 / QR826)" },
+            { time: "Evening", title: "Check in at hotel" }
+          ]
+        },
+        {
+          day: 4,
+          date: "Dec 29",
+          weekday: "Tue",
+          city: "Bangkok",
+          stay: "Waldorf Astoria Bangkok",
+          events: [
+            { time: "~2–7 PM", title: "Thai cooking class (Viator)", status: "CONFIRMED" },
+            { time: "~8 PM", title: "Let's Relax Spa, CentralWorld", status: "CONFIRMED", mapQuery: "Let's Relax Spa CentralWorld Bangkok" }
+          ]
+        },
+        {
+          day: 5,
+          date: "Dec 30",
+          weekday: "Wed",
+          city: "Bangkok",
+          stay: "Grand Hyatt Erawan Bangkok",
+          events: [
+            { time: "Morning", title: "Move hotels" },
+            { time: "~3–6 PM", title: "Shopping at ICONSIAM", mapQuery: "ICONSIAM Bangkok" },
+            { time: "~8–11 PM", title: "Chao Phraya River dinner cruise (Klook)" }
+          ]
+        },
+        {
+          day: 6,
+          date: "Dec 31",
+          weekday: "Thu",
+          city: "Bangkok",
+          stay: "Grand Hyatt Erawan Bangkok",
+          events: [
+            { time: "All day", title: "Free day" },
+            { time: "Night", title: "New Year's Eve Celebration ✨" }
+          ]
+        },
+        {
+          day: 7,
+          date: "Jan 1",
+          weekday: "Fri",
+          city: "Bangkok → Hanoi",
+          stay: "Meliá Hanoi",
+          events: [
+            { time: "12:20 PM", title: "Fly to Hanoi (VN610), land 2:20 PM" },
+            { time: "~7 PM", title: "Pizza 4P's Tràng Tiền", status: "TENTATIVE", mapQuery: "Pizza 4P's Trang Tien Hanoi" }
+          ]
+        },
+        {
+          day: 8,
+          date: "Jan 2",
+          weekday: "Sat",
+          city: "Hanoi",
+          stay: "Meliá Hanoi",
+          events: [
+            { time: "10:30 AM", title: "Family photoshoot, Linh Chi Photoshoot Studio", mapQuery: "Linh Chi Photoshoot Studio Hanoi" },
+            { time: "~5–8 PM", title: "Vietnamese cooking class (Viator)" }
+          ]
+        },
+        {
+          day: 9,
+          date: "Jan 3",
+          weekday: "Sun",
+          city: "Hanoi",
+          stay: "Pan Pacific Hanoi",
+          events: [
+            { time: "Morning", title: "Move hotels" },
+            { time: "~12–7 PM", title: "Incense Village, Hat Village and Hanoi city tour (Viator)" },
+            { time: "~8 PM", title: "Dinner at Hoang's Restaurant", mapQuery: "Hoang's Restaurant Hanoi" }
+          ]
+        },
+        {
+          day: 10,
+          date: "Jan 4",
+          weekday: "Mon",
+          city: "Ha Long Bay",
+          stay: "Pan Pacific Hanoi",
+          events: [
+            { time: "~8 AM–9 PM", title: "Ha Long Bay 5-star day cruise: buffet, kayaking, swimming (Viator, Cozy Premium)" },
+            { time: "~9 PM", title: "Old Viet's Restaurant", status: "TO BOOK", mapQuery: "Old Viet's Restaurant Hanoi" }
+          ]
+        },
+        {
+          day: 11,
+          date: "Jan 5",
+          weekday: "Tue",
+          city: "Hanoi → Doha",
+          stay: "Rosewood Doha",
+          events: [
+            { time: "8:10 AM", title: "Tao flies out (QR983), lands 12:30 PM" },
+            { time: "5:10 PM", title: "Avian, Miranda, Charlotte fly out (QR977), land 11:30 PM" }
+          ]
+        },
+        {
+          day: 12,
+          date: "Jan 6",
+          weekday: "Wed",
+          city: "Doha",
+          stay: "InterContinental Doha The City",
+          events: [
+            { time: "Morning", title: "Move hotels" },
+            { time: "~3–8 PM", title: "Sunset desert safari: dune bashing, camel ride, Inland Sea (Viator)" }
+          ]
+        },
+        {
+          day: 13,
+          date: "Jan 7",
+          weekday: "Thu",
+          city: "Doha → San Francisco",
+          stay: "Home",
+          events: [
+            { time: "7:05 AM", title: "Fly home (QR737) — Check out before dawn" },
+            { time: "12:40 PM", title: "Land in SFO 🏡" }
+          ]
+        }
+      ]
+    };
+
+    // ==========================================
+    // 2. APP STATE & HELPERS
+    // ==========================================
+    let currentTab = 'overview';
+    let flightFilter = 'all'; // 'all' | 'trio' | 'tao'
+
+    // Reliable Clipboard Copy using textarea fallback
+    function copyText(text, label) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label || '已複製'}: ${text}`);
+      } catch (err) {
+        showToast(`請手動複製: ${text}`);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      toastText.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    function openMap(query) {
+      const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // ==========================================
+    // 3. TAB RENDERERS
+    // ==========================================
+    function renderOverview() {
+      return `
+        <!-- Quick Stats Grid -->
+        <div class="grid grid-cols-4 gap-2">
+          <div class="bg-white rounded-2xl p-3 text-center shadow-sm border border-stone-200/70">
+            <div class="text-lg font-extrabold text-brand-teal">13</div>
+            <div class="text-[11px] text-slate-500 font-medium">Days</div>
+          </div>
+          <div class="bg-white rounded-2xl p-3 text-center shadow-sm border border-stone-200/70">
+            <div class="text-lg font-extrabold text-brand-teal">3</div>
+            <div class="text-[11px] text-slate-500 font-medium">Countries</div>
+          </div>
+          <button onclick="switchTab('flights')" class="bg-white rounded-2xl p-3 text-center shadow-sm border border-stone-200/70 active:scale-95 transition">
+            <div class="text-lg font-extrabold text-brand-terracotta">7</div>
+            <div class="text-[11px] text-slate-500 font-medium">Flights ›</div>
+          </button>
+          <button onclick="switchTab('hotels')" class="bg-white rounded-2xl p-3 text-center shadow-sm border border-stone-200/70 active:scale-95 transition">
+            <div class="text-lg font-extrabold text-brand-gold">7</div>
+            <div class="text-[11px] text-slate-500 font-medium">Hotels ›</div>
+          </button>
+        </div>
+
+        <!-- Route Flow Card -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200/70">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">飛行路線 ROUTE</h2>
+            <span class="text-[11px] text-brand-teal font-semibold">SFO ⇄ DOH ⇄ BKK ⇄ HAN</span>
+          </div>
+          <div class="flex items-center justify-between text-xs font-bold text-slate-700 bg-stone-50 rounded-xl p-3 border border-stone-100">
+            <span>🇺🇸 SFO</span>
+            <span class="text-slate-300">→</span>
+            <span>🇶🇦 DOH</span>
+            <span class="text-slate-300">→</span>
+            <span>🇹🇭 BKK</span>
+            <span class="text-slate-300">→</span>
+            <span>🇻🇳 HAN</span>
+            <span class="text-slate-300">→</span>
+            <span>🇶🇦 DOH</span>
+            <span class="text-slate-300">→</span>
+            <span>🇺🇸 SFO</span>
+          </div>
+        </div>
+
+        <!-- Important Alert Banner -->
+        <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3.5 flex items-start gap-3">
+          <span class="text-lg leading-none mt-0.5">✈️</span>
+          <div class="text-xs text-amber-900 leading-relaxed">
+            <span class="font-bold">分開搭乘提醒：</span>
+            <span class="font-semibold">12/28 (DOH→BKK)</span> 與 <span class="font-semibold">1/5 (HAN→DOH)</span> 兩天，Tao 與 Avian / Miranda / Charlotte 搭乘不同班次，請至「航班」分頁切換成員查看。
+          </div>
+        </div>
+
+        <!-- Trip at a Glance Timeline -->
+        <div>
+          <h2 class="text-sm font-bold text-slate-800 mb-2.5 px-1">行程總覽 Trip at a Glance</h2>
+          <div class="space-y-2.5">
+            ${TRIP_DATA.glance.map(item => `
+              <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200/70 flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl ${item.color} border flex items-center justify-center text-xl shrink-0">
+                  ${item.flag}
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-bold text-slate-900 text-sm">${item.city} <span class="font-normal text-slate-500 text-xs">· ${item.country}</span></h3>
+                    <span class="text-xs font-bold text-brand-teal bg-teal-50 px-2.5 py-0.5 rounded-full shrink-0">${item.dates}</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.highlights}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFlights() {
+      const filteredFlights = TRIP_DATA.flights.filter(f => {
+        if (flightFilter === 'all') return true;
+        if (flightFilter === 'trio') return f.group === 'all' || f.group === 'trio';
+        if (flightFilter === 'tao') return f.group === 'all' || f.group === 'tao';
+        return true;
+      });
+
+      return `
+        <!-- Traveler Filter Pill Bar -->
+        <div class="sticky top-[104px] z-10 bg-brand-sand/95 backdrop-blur-sm py-2 -mx-4 px-4">
+          <div class="flex gap-2 overflow-x-auto no-scrollbar">
+            <button onclick="setFlightFilter('all')" class="px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${flightFilter === 'all' ? 'bg-brand-teal text-white shadow-sm' : 'bg-white text-slate-600 border border-stone-200'}">
+              全部航班 (7)
+            </button>
+            <button onclick="setFlightFilter('trio')" class="px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${flightFilter === 'trio' ? 'bg-brand-teal text-white shadow-sm' : 'bg-white text-slate-600 border border-stone-200'}">
+              Avian / Miranda / Charlotte
+            </button>
+            <button onclick="setFlightFilter('tao')" class="px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${flightFilter === 'tao' ? 'bg-brand-teal text-white shadow-sm' : 'bg-white text-slate-600 border border-stone-200'}">
+              Tao 專屬
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-2 px-1">All times local · 點擊訂位代號即可一鍵複製</p>
+        </div>
+
+        <!-- Flight Cards -->
+        <div class="space-y-3">
+          ${filteredFlights.map(f => `
+            <div class="bg-white rounded-2xl p-4 shadow-sm border ${f.splitAlert ? 'border-amber-300/90' : 'border-stone-200/70'}">
+              <!-- Top Row: Date + Flight Number -->
+              <div class="flex items-center justify-between border-b border-dashed border-stone-200 pb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-slate-800">${f.date}</span>
+                  ${f.splitAlert ? `<span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">分開班次</span>` : ''}
+                </div>
+                <span class="text-xs font-extrabold text-brand-teal bg-teal-50 px-2.5 py-1 rounded-lg tracking-wide">${f.flight}</span>
+              </div>
+
+              <!-- Middle Row: Route & Times -->
+              <div class="grid grid-cols-3 items-center py-3.5">
+                <div>
+                  <div class="text-2xl font-extrabold text-slate-900 tracking-tight">${f.from}</div>
+                  <div class="text-[11px] text-slate-400">${f.fromCity}</div>
+                  <div class="text-xs font-bold text-brand-terracotta mt-1">${f.departs}</div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center">
+                  <span class="text-[10px] text-slate-400 font-medium mb-1">DIRECT</span>
+                  <div class="w-full flex items-center gap-1">
+                    <div class="h-[1.5px] flex-1 bg-stone-300"></div>
+                    <svg class="w-4 h-4 text-brand-teal rotate-90" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path>
+                    </svg>
+                    <div class="h-[1.5px] flex-1 bg-stone-300"></div>
+                  </div>
+                </div>
+
+                <div class="text-right">
+                  <div class="text-2xl font-extrabold text-slate-900 tracking-tight">${f.to}</div>
+                  <div class="text-[11px] text-slate-400">${f.toCity}</div>
+                  <div class="text-xs font-bold text-slate-800 mt-1">${f.arrives}</div>
+                </div>
+              </div>
+
+              <!-- Bottom Row: Passengers & Copyable Booking Ref -->
+              <div class="bg-stone-50 rounded-xl p-2.5 flex items-center justify-between gap-2 border border-stone-100">
+                <div class="min-w-0">
+                  <div class="text-[10px] text-slate-400 uppercase font-semibold">Passenger</div>
+                  <div class="text-xs font-bold text-slate-700 truncate">${f.who}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${f.refs.map(ref => `
+                    <button onclick="copyText('${ref}', '已複製訂位代號')" class="flex items-center gap-1.5 bg-white hover:bg-teal-50 active:scale-95 transition border border-stone-200 px-2.5 py-1.5 rounded-lg shadow-2xs">
+                      <span class="font-mono text-xs font-extrabold text-brand-teal">${ref}</span>
+                      <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                      </svg>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderHotels() {
+      return `
+        <div class="px-1">
+          <h2 class="text-sm font-bold text-slate-800">Where we stay · 7 Hotels (11 Nights)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">點擊地圖按鈕可直接開啟 Google Maps 導航</p>
+        </div>
+
+        <div class="space-y-3">
+          ${TRIP_DATA.hotels.map((h, idx) => `
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200/70">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-brand-terracotta">${h.checkIn}</span>
+                    <span class="text-[11px] font-bold bg-stone-100 text-slate-600 px-2 py-0.5 rounded-full">
+                      ${h.nights} ${h.nights > 1 ? 'Nights' : 'Night'}
+                    </span>
+                  </div>
+                  <h3 class="text-base font-extrabold text-slate-900 mt-1.5">${h.hotel}</h3>
+                  <p class="text-xs font-medium text-slate-500 mt-0.5">📍 ${h.city}</p>
+                </div>
+
+                <button onclick="openMap('${h.mapQuery.replace(/'/g, "\\'")}')" class="shrink-0 bg-teal-50 hover:bg-teal-100 active:scale-95 transition text-brand-teal text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1 border border-teal-200/60">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  </svg>
+                  地圖
+                </button>
+              </div>
+
+              ${h.notes ? `
+                <div class="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between gap-2">
+                  <p class="text-xs text-slate-600">${h.notes}</p>
+                  ${h.confirmCode ? `
+                    <button onclick="copyText('${h.confirmCode}', '已複製訂房代號')" class="shrink-0 text-[11px] font-mono font-bold bg-amber-50 text-amber-900 border border-amber-200 px-2.5 py-1 rounded-lg active:scale-95 transition">
+                      複製代號
+                    </button>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderSchedule() {
+      const statusBadge = (status) => {
+        if (!status) return '';
+        if (status === 'CONFIRMED') {
+          return `<span class="inline-block text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full ml-1.5">CONFIRMED</span>`;
+        }
+        if (status === 'TENTATIVE') {
+          return `<span class="inline-block text-[10px] font-extrabold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full ml-1.5">TENTATIVE</span>`;
+        }
+        if (status === 'TO BOOK') {
+          return `<span class="inline-block text-[10px] font-extrabold bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full ml-1.5">TO BOOK</span>`;
+        }
+        return '';
+      };
+
+      return `
+        <!-- Quick Jump Day Pills -->
+        <div class="sticky top-[104px] z-10 bg-brand-sand/95 backdrop-blur-sm py-2 -mx-4 px-4">
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            ${TRIP_DATA.days.map(d => `
+              <button onclick="scrollToDay(${d.day})" class="shrink-0 bg-white hover:bg-brand-teal hover:text-white active:scale-95 transition border border-stone-200 rounded-xl px-2.5 py-1.5 text-center shadow-2xs">
+                <div class="text-[10px] font-bold opacity-70">D${d.day}</div>
+                <div class="text-xs font-extrabold">${d.date.replace('Dec ', '12/').replace('Jan ', '1/')}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Day Cards -->
+        <div class="space-y-3.5">
+          ${TRIP_DATA.days.map(d => `
+            <div id="day-card-${d.day}" class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200/70 scroll-mt-40">
+              <!-- Card Header -->
+              <div class="flex items-start justify-between gap-2 pb-3 border-b border-stone-100">
+                <div class="flex items-center gap-3">
+                  <div class="bg-brand-teal text-white rounded-xl w-12 h-12 flex flex-col items-center justify-center shrink-0">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">DAY ${d.day}</span>
+                    <span class="text-xs font-extrabold leading-tight">${d.date}</span>
+                  </div>
+                  <div>
+                    <div class="text-[11px] font-semibold text-slate-400">${d.weekday}</div>
+                    <h3 class="text-base font-extrabold text-slate-900 leading-snug">${d.city}</h3>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stay Badge -->
+              <div class="mt-2.5 mb-3 flex items-center gap-1.5 text-xs bg-stone-50 text-slate-700 px-3 py-1.5 rounded-xl border border-stone-100">
+                <span>🏨</span>
+                <span class="text-slate-400 font-medium">Stay:</span>
+                <span class="font-bold text-slate-800">${d.stay}</span>
+              </div>
+
+              <!-- Timeline Events -->
+              <div class="space-y-2.5 pl-1">
+                ${d.events.map(ev => `
+                  <div class="flex items-start gap-3">
+                    <div class="w-20 shrink-0 text-[11px] font-bold text-brand-terracotta pt-0.5">${ev.time}</div>
+                    <div class="flex-1 text-xs text-slate-700 leading-relaxed font-medium">
+                      ${ev.title}
+                      ${statusBadge(ev.status)}
+                      ${ev.mapQuery ? `
+                        <button onclick="openMap('${ev.mapQuery.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-0.5 text-[11px] text-brand-teal font-bold underline ml-1">
+                          📍地圖
+                        </button>
+                      ` : ''}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 4. NAVIGATION & INITIALIZATION
+    // ==========================================
+    function switchTab(tab) {
+      currentTab = tab;
+      const container = document.getElementById('app-content');
+
+      if (tab === 'overview') container.innerHTML = renderOverview();
+      if (tab === 'flights') container.innerHTML = renderFlights();
+      if (tab === 'hotels') container.innerHTML = renderHotels();
+      if (tab === 'schedule') container.innerHTML = renderSchedule();
+
+      // Update Bottom Nav Active States
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-tab') === tab;
+        if (isTarget) {
+          btn.classList.remove('text-slate-400', 'hover:text-slate-600');
+          btn.classList.add('text-brand-teal', 'font-bold', 'bg-teal-50/70');
+        } else {
+          btn.classList.remove('text-brand-teal', 'font-bold', 'bg-teal-50/70');
+          btn.classList.add('text-slate-400', 'hover:text-slate-600');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setFlightFilter(filter) {
+      flightFilter = filter;
+      document.getElementById('app-content').innerHTML = renderFlights();
+    }
+
+    function scrollToDay(dayNum) {
+      const el = document.getElementById(`day-card-${dayNum}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Boot App
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('overview');
+    });
+  </script>
+</body>
+</html>
